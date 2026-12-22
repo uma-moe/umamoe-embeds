@@ -292,8 +292,7 @@ async fn image_handler(
         }
         RenderClaim::Waiting(mut receiver) => {
             let wait_started_at = Instant::now();
-
-            debug!(%cache_key, "waiting for in-flight embed image render (timing)");
+            debug!(%cache_key, "waiting for in-flight embed image render");
             if !*receiver.borrow() {
                 let _ = receiver.changed().await;
             }
